@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h1>Start Session</h1>
+
+    {% if not events or not riders or not vehicles %}
+        <p>You need at least one event, rider and vehicle before starting a session.</p>
+
+        <a class="button primary" href="{{ url_for('new_event') }}">New Event</a>
+        <a class="button secondary" href="{{ url_for('new_rider') }}">New Rider</a>
+        <a class="button secondary" href="{{ url_for('new_vehicle') }}">New Vehicle</a>
+    {% else %}
+        <form method="POST">
+            <label>Event</label>
+            <select name="event_id" required>
+                {% for event in events %}
+                    <option value="{{ event.id }}">{{ event.name }} — {{ event.venue }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Rider</label>
+            <select name="rider_id" required>
+                {% for rider in riders %}
+                    <option value="{{ rider.id }}">{{ rider.name }} #{{ rider.number }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Vehicle</label>
+            <select name="vehicle_id" required>
+                {% for vehicle in vehicles %}
+                    <option value="{{ vehicle.id }}">{{ vehicle.name }} — {{ vehicle.make_model }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Session Type</label>
+            <select name="session_type" required>
+                {% for option in session_types %}
+                    <option>{{ option.label }}</option>
+                {% endfor %}
+            </select>
+
+            <button class="button primary big" type="submit">Start Session</button>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="session-header">
+    <h1>{{ session.session_type }}</h1>
+    <p>{{ session.event_name }} — {{ session.event_venue }}</p>
+    <p>{{ session.rider_name }} / {{ session.vehicle_name }}</p>
+
+    {% if session.status == "Active" %}
+        <p class="status-active">Recording</p>
+    {% else %}
+        <p class="status-ended">Ended: {{ session.ended_at }}</p>
+    {% endif %}
+
+    <a class="button primary" href="{{ url_for('story', session_id=session.id) }}">Session Story</a>
+    <a class="button primary" href="{{ url_for('session_report', session_id=session.id) }}">Session Report</a>
+
+    {% if session.status == "Active" %}
+        <form method="POST" action="{{ url_for('end_session', session_id=session.id) }}" class="inline-form">
+            <button class="button danger" type="submit">End Session</button>
+        </form>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('delete_session', session_id=session.id) }}" class="inline-form">
+        <button class="button danger" type="submit">Delete Session</button>
+    </form>
+</section>
+
+{% if session.status == "Active" %}
+<section class="card">
+    <div class="section-title-row">
+        <h2>Quick Log</h2>
+        <span>One-touch trackside entries</span>
+    </div>
+
+    <div class="quick-log-grid">
+        {% for log in quick_logs %}
+            <form method="POST" action="{{ url_for('session_quick_log', session_id=session.id) }}">
+                <input type="hidden" name="label" value="{{ log.label }}">
+                <button type="submit">
+                    <span class="icon-text">+</span>
+                    <span>{{ log.label }}</span>
+                </button>
+            </form>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="action-grid">
+    <div class="card">
+        <h2>Note</h2>
+        <form method="POST" action="{{ url_for('add_note', session_id=session.id) }}">
+            <select name="category">
+                {% for option in note_categories %}
+                    <option>{{ option.label }}</option>
+                {% endfor %}
+            </select>
+            <textarea name="content" placeholder="Rear spinning on exit..." required></textarea>
+            <button class="button primary" type="submit">Save Note</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Setup</h2>
+        <form method="POST" action="{{ url_for('add_setup', session_id=session.id) }}">
+            <select name="category">
+                {% for option in setup_categories %}
+                    <option>{{ option.label }}</option>
+                {% endfor %}
+            </select>
+            <textarea name="content" placeholder="Rear pressure 12 psi to 11 psi..." required></textarea>
+            <button class="button primary" type="submit">Save Setup</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Debrief</h2>
+        <form method="POST" action="{{ url_for('add_debrief', session_id=session.id) }}">
+            <select name="category">
+                {% for option in debrief_categories %}
+                    <option>{{ option.label }}</option>
+                {% endfor %}
+            </select>
+            <textarea name="content" placeholder="Exit traction improved..." required></textarea>
+            <button class="button primary" type="submit">Save Debrief</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Result</h2>
+        <form method="POST" action="{{ url_for('add_result', session_id=session.id) }}">
+            <input name="finishing_position" placeholder="P2">
+            <input name="best_lap" placeholder="Best lap / time">
+            <select name="status">
+                {% for option in result_statuses %}
+                    <option>{{ option.label }}</option>
+                {% endfor %}
+            </select>
+            <button class="button primary" type="submit">Save Result</button>
+        </form>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Timeline</h2>
+
+    <div class="timeline">
+        {% for entry in timeline %}
+            <div class="timeline-entry">
+                <div class="timeline-time">{{ entry.created_at }}</div>
+                <div class="timeline-type">{{ entry.entry_type }}</div>
+                <div class="timeline-content">{{ entry.content }}</div>
+
+                <form method="POST" action="{{ url_for('delete_timeline_entry', entry_id=entry.id) }}" class="delete-entry-form">
+                    <button class="small-delete-button" type="submit">Delete Entry</button>
+                </form>
+            </div>
+        {% else %}
+            <p>No timeline entries yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

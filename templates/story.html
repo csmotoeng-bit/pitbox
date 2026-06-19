@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="session-header">
+    <h1>Session Story</h1>
+    <p>{{ session.event_name }} — {{ session.session_type }}</p>
+    <p>{{ session.rider_name }} / {{ session.vehicle_name }}</p>
+</section>
+
+<section class="card story-box">
+    <h2>Generated Summary</h2>
+    <p>{{ story_text }}</p>
+</section>
+
+<section class="card">
+    <h2>Evidence Timeline</h2>
+
+    {% for entry in timeline %}
+        <div class="timeline-entry">
+            <div class="timeline-time">{{ entry.created_at }}</div>
+            <div class="timeline-type">{{ entry.entry_type }}</div>
+            <div class="timeline-content">{{ entry.content }}</div>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

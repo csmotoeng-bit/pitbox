@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="session-header">
+    <h1>Settings</h1>
+    <p>Customise PitBox for your team, rider, race series or discipline.</p>
+
+    <a class="button secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a class="button primary" href="{{ url_for('backup_database') }}">Download Backup</a>
+</section>
+
+<section class="card">
+    <h2>Device Settings</h2>
+
+    <form method="POST" action="{{ url_for('update_settings') }}">
+        <label>Team Name</label>
+        <input name="team_name" value="{{ settings.team_name }}" required>
+
+        <label>Device Name</label>
+        <input name="device_name" value="{{ settings.device_name }}" required>
+
+        <label>Accent Colour</label>
+        <input name="accent_colour" value="{{ settings.accent_colour }}" required>
+
+        <button class="button primary" type="submit">Save Settings</button>
+    </form>
+</section>
+
+{% for option_type, title in option_types.items() %}
+<section class="card">
+    <h2>{{ title }}</h2>
+
+    <div class="option-list">
+        {% for option in options[option_type] %}
+            <div class="option-row">
+                <span>{{ option.label }}</span>
+
+                <form method="POST" action="{{ url_for('delete_custom_option', option_id=option.id) }}">
+                    <button class="button danger" type="submit">Delete</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" action="{{ url_for('add_custom_option') }}">
+        <input type="hidden" name="option_type" value="{{ option_type }}">
+
+        <label>Add New Option</label>
+        <input name="label" placeholder="Enter custom option" required>
+
+        <button class="button primary" type="submit">Add Option</button>
+    </form>
+</section>
+{% endfor %}
+{% endblock %}

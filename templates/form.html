@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ title }}</h1>
+
+    <form method="POST">
+        {% if form_type == "event" %}
+            <label>Event Name</label>
+            <input name="name" placeholder="DTRA Round 4" required>
+
+            <label>Venue / Track</label>
+            <input name="venue" placeholder="Greenfield Dirt Track">
+
+            <label>Date</label>
+            <input name="event_date" type="date">
+
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Weekend notes..."></textarea>
+
+        {% elif form_type == "rider" %}
+            <label>Rider Name</label>
+            <input name="name" placeholder="Joe Smith" required>
+
+            <label>Race Number</label>
+            <input name="number" placeholder="56">
+
+            <label>Class</label>
+            <input name="class_name" placeholder="Hooligan / Pro / Rookie">
+
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Rider notes..."></textarea>
+
+        {% elif form_type == "vehicle" %}
+            <label>Vehicle Name</label>
+            <input name="name" placeholder="Bike #56" required>
+
+            <label>Make / Model</label>
+            <input name="make_model" placeholder="KTM 450">
+
+            <label>Race Number</label>
+            <input name="race_number" placeholder="56">
+
+            <label>Class</label>
+            <input name="class_name" placeholder="DTRA Class">
+
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Vehicle notes..."></textarea>
+        {% endif %}
+
+        <button class="button primary" type="submit">Save</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="lapone-dashboard-grid">
+
+    <section class="hero lapone-hero">
+        <div class="hero-kicker">PitBox Edge</div>
+        <h1>Race Dashboard</h1>
+        <p>Trackside race support, session history and rider learning.</p>
+
+        <a class="button primary big start-button" href="{{ url_for('new_session') }}">
+            Start Session
+        </a>
+
+        <div class="hero-action-row">
+            {% if active_session %}
+                <a class="button secondary big" href="{{ url_for('session_detail', session_id=active_session.id) }}">
+                    Active Session
+                </a>
+            {% else %}
+                <a class="button secondary big" href="{{ url_for('sessions') }}">
+                    Sessions
+                </a>
+            {% endif %}
+            <a class="button secondary big" href="{{ url_for('settings') }}">Customise</a>
+        </div>
+    </section>
+
+    <section class="card glance-panel">
+        <h2>At a Glance</h2>
+
+        <div class="stats-grid compact">
+            <div class="stat-card">
+                <span>{{ counts.events }}</span>
+                <small>Events</small>
+            </div>
+            <div class="stat-card">
+                <span>{{ counts.riders }}</span>
+                <small>Riders</small>
+            </div>
+            <div class="stat-card">
+                <span>{{ counts.vehicles }}</span>
+                <small>Vehicles</small>
+            </div>
+            <div class="stat-card">
+                <span>{{ counts.sessions }}</span>
+                <small>Sessions</small>
+            </div>
+        </div>
+
+        {% if active_session %}
+            <div class="active-session-card">
+                <div>
+                    <small>Active Session</small>
+                    <h3>{{ active_session.session_type }}</h3>
+                    <p>{{ active_session.event_name }}</p>
+                    <p>{{ active_session.rider_name }} / {{ active_session.vehicle_name }}</p>
+                    <p class="status-active">Recording</p>
+                </div>
+
+                <a class="button secondary" href="{{ url_for('session_detail', session_id=active_session.id) }}">
+                    View Session →
+                </a>
+            </div>
+        {% else %}
+            <div class="active-session-card">
+                <div>
+                    <small>No Active Session</small>
+                    <h3>Ready</h3>
+                    <p>Start a session to enable Quick Log.</p>
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="card recent-panel">
+        <div class="section-title-row">
+            <h2>Recent Sessions</h2>
+            <a href="{{ url_for('sessions') }}">View All</a>
+        </div>
+
+        {% if sessions %}
+            <div class="session-table">
+                {% for session in sessions %}
+                    <a class="session-row" href="{{ url_for('session_detail', session_id=session.id) }}">
+                        <div class="session-icon">●</div>
+
+                        <div>
+                            <strong>{{ session.session_type }}</strong>
+                            <span>{{ session.event_name }}</span>
+                        </div>
+
+                        <div>
+                            <span>{{ session.rider_name }}</span>
+                            <span>{{ session.vehicle_name }}</span>
+                        </div>
+
+                        <div class="result-pill">
+                            {{ session.finishing_position if session.finishing_position else "—" }}
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No sessions yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="card quick-log-panel">
+        <div class="section-title-row">
+            <h2>Quick Log</h2>
+            <a href="{{ url_for('settings') }}">Customise</a>
+        </div>
+
+        {% if active_session %}
+            <div class="quick-log-grid">
+                {% for log in quick_logs %}
+                    <form method="POST" action="{{ url_for('dashboard_quick_log') }}">
+                        <input type="hidden" name="label" value="{{ log.label }}">
+                        <button type="submit">
+                            <span class="icon-text">+</span>
+                            <span>{{ log.label }}</span>
+                        </button>
+                    </form>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Start a session to use Quick Log buttons.</p>
+        {% endif %}
+    </section>
+
+</section>
+{% endblock %}

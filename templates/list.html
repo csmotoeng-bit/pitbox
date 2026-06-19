@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="session-header">
+    <h1>{{ title }}</h1>
+
+    {% if item_type == "event" %}
+        <a class="button primary" href="{{ url_for('new_event') }}">New Event</a>
+    {% elif item_type == "rider" %}
+        <a class="button primary" href="{{ url_for('new_rider') }}">New Rider</a>
+    {% elif item_type == "vehicle" %}
+        <a class="button primary" href="{{ url_for('new_vehicle') }}">New Vehicle</a>
+    {% elif item_type == "session" %}
+        <a class="button primary" href="{{ url_for('new_session') }}">Start Session</a>
+    {% endif %}
+</section>
+
+<section class="card">
+    <div class="list-stack">
+        {% for item in items %}
+            {% if item_type == "event" %}
+                <a class="touch-card" href="{{ url_for('event_detail', item_id=item.id) }}">
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.venue }}</span>
+                    <small>{{ item.event_date }}</small>
+                </a>
+            {% elif item_type == "rider" %}
+                <a class="touch-card" href="{{ url_for('rider_detail', item_id=item.id) }}">
+                    <strong>{{ item.name }}</strong>
+                    <span>#{{ item.number }} — {{ item.class_name }}</span>
+                </a>
+            {% elif item_type == "vehicle" %}
+                <a class="touch-card" href="{{ url_for('vehicle_detail', item_id=item.id) }}">
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.make_model }}</span>
+                    <small>#{{ item.race_number }} — {{ item.class_name }}</small>
+                </a>
+            {% elif item_type == "session" %}
+                <a class="touch-card" href="{{ url_for('session_detail', session_id=item.id) }}">
+                    <strong>{{ item.session_type }}</strong>
+                    <span>{{ item.rider_name }} — {{ item.vehicle_name }}</span>
+                    <span>{{ item.event_name }}</span>
+                    <small>{{ item.status }}</small>
+                    {% if item.finishing_position %}
+                        <em>{{ item.finishing_position }}</em>
+                    {% endif %}
+                </a>
+            {% endif %}
+        {% else %}
+            <p>No records yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

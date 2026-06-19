@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="session-header">
+    <h1>{{ title }}</h1>
+
+    {% if item_type == "event" %}
+        <p>{{ item.venue }} — {{ item.event_date }}</p>
+    {% elif item_type == "rider" %}
+        <p>#{{ item.number }} — {{ item.class_name }}</p>
+    {% elif item_type == "vehicle" %}
+        <p>{{ item.make_model }} — #{{ item.race_number }} — {{ item.class_name }}</p>
+    {% endif %}
+
+    {% if item.notes %}
+        <p>{{ item.notes }}</p>
+    {% endif %}
+
+    <a class="button primary" href="{{ url_for('new_session') }}">Start Session</a>
+
+    <form method="POST" action="{{ url_for('delete_item', item_type=item_type, item_id=item.id) }}" class="inline-form">
+        <button class="button danger" type="submit">Delete</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Linked Sessions</h2>
+
+    <div class="list-stack">
+        {% for session in sessions %}
+            <a class="touch-card" href="{{ url_for('session_detail', session_id=session.id) }}">
+                <strong>{{ session.session_type }}</strong>
+
+                {% if item_type == "event" %}
+                    <span>{{ session.rider_name }} — {{ session.vehicle_name }}</span>
+                {% elif item_type == "rider" %}
+                    <span>{{ session.event_name }} — {{ session.vehicle_name }}</span>
+                {% elif item_type == "vehicle" %}
+                    <span>{{ session.event_name }} — {{ session.rider_name }}</span>
+                {% endif %}
+
+                {% if session.finishing_position %}
+                    <em>{{ session.finishing_position }}</em>
+                {% endif %}
+            </a>
+        {% else %}
+            <p>No linked sessions yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

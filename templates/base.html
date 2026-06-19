@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PitBox by LapOne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="--accent: {{ settings.accent_colour if settings else '#7C3AED' }};">
+<header class="topbar">
+    <div class="brand-block">
+        <div class="brand-line">
+            <span class="pit">Pit</span><span class="box">Box</span>
+        </div>
+        <div class="subtitle">by LapOne · Portable Race Support System</div>
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<nav class="bottom-nav">
+    <a href="{{ url_for('dashboard') }}">Home</a>
+    <a href="{{ url_for('events') }}">Events</a>
+    <a href="{{ url_for('sessions') }}">Sessions</a>
+    <a href="{{ url_for('riders') }}">Riders</a>
+    <a href="{{ url_for('settings') }}">More</a>
+</nav>
+</body>
+</html>

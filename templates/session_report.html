@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="session-header">
+    <div class="hero-kicker">Session Report</div>
+    <h1>{{ session.session_type }}</h1>
+    <p>{{ session.event_name }} — {{ session.event_venue }}</p>
+    <p>{{ session.rider_name }} / {{ session.vehicle_name }}</p>
+
+    <a class="button secondary" href="{{ url_for('session_detail', session_id=session.id) }}">Back to Session</a>
+</section>
+
+<section class="report-grid">
+    <div class="card report-card">
+        <h2>Result</h2>
+
+        {% if result %}
+            <div class="report-metric">
+                <span>Finish</span>
+                <strong>{{ result.finishing_position }}</strong>
+            </div>
+
+            <div class="report-metric">
+                <span>Best Lap / Time</span>
+                <strong>{{ result.best_lap }}</strong>
+            </div>
+
+            <div class="report-metric">
+                <span>Status</span>
+                <strong>{{ result.status }}</strong>
+            </div>
+        {% else %}
+            <p>No result recorded.</p>
+        {% endif %}
+    </div>
+
+    <div class="card report-card">
+        <h2>Session Stats</h2>
+
+        <div class="report-metric">
+            <span>Quick Logs</span>
+            <strong>{{ quick_logs|length }}</strong>
+        </div>
+
+        <div class="report-metric">
+            <span>Notes</span>
+            <strong>{{ notes|length }}</strong>
+        </div>
+
+        <div class="report-metric">
+            <span>Setup Changes</span>
+            <strong>{{ setup_changes|length }}</strong>
+        </div>
+
+        <div class="report-metric">
+            <span>Debriefs</span>
+            <strong>{{ debriefs|length }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="card story-box">
+    <h2>Generated Session Story</h2>
+    <p>{{ story_text }}</p>
+</section>
+
+<section class="report-grid">
+    <div class="card">
+        <h2>Quick Logs</h2>
+        {% for entry in quick_logs %}
+            <div class="mini-entry">
+                <strong>{{ entry.content }}</strong>
+                <span>{{ entry.created_at }}</span>
+            </div>
+        {% else %}
+            <p>No quick logs.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Setup Changes</h2>
+        {% for entry in setup_changes %}
+            <div class="mini-entry">
+                <strong>{{ entry.entry_type }}</strong>
+                <span>{{ entry.content }}</span>
+            </div>
+        {% else %}
+            <p>No setup changes.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Notes</h2>
+        {% for entry in notes %}
+            <div class="mini-entry">
+                <strong>{{ entry.entry_type }}</strong>
+                <span>{{ entry.content }}</span>
+            </div>
+        {% else %}
+            <p>No notes.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Rider Debrief</h2>
+        {% for entry in debriefs %}
+            <div class="mini-entry">
+                <strong>{{ entry.entry_type }}</strong>
+                <span>{{ entry.content }}</span>
+            </div>
+        {% else %}
+            <p>No debrief recorded.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="card">
+    <h2>Full Timeline</h2>
+
+    {% for entry in timeline %}
+        <div class="timeline-entry">
+            <div class="timeline-time">{{ entry.created_at }}</div>
+            <div class="timeline-type">{{ entry.entry_type }}</div>
+            <div class="timeline-content">{{ entry.content }}</div>
+        </div>
+    {% else %}
+        <p>No timeline entries.</p>
+    {% endfor %}
+</section>
+{% endblock %}
